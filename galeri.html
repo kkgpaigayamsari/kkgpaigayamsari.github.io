@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri Foto dan Video | KKG PAI Gayamsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">KKG PAI Gayamsari</a>
+  <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+  <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="pengurus.html">Pengurus</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html" class="active" aria-current="page">Galeri</a>
+      <a href="materi.html">Materi</a>
+      <a href="unduhan.html">Unduhan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<main>
+<section class="page-hero">
+  <h1>Galeri Foto dan Video</h1>
+</section>
+<div class="container grid three">
+  <button class="shot" type="button"><img src="img/galeri1.jpg" alt="Foto kegiatan 1"></button>
+  <button class="shot" type="button"><img src="img/galeri2.jpg" alt="Foto kegiatan 2"></button>
+  <button class="shot" type="button"><img src="img/galeri3.jpg" alt="Foto kegiatan 3"></button>
+  <button class="shot" type="button"><img src="img/galeri4.jpg" alt="Foto kegiatan 4"></button>
+  <!-- Ganti blok di bawah dengan video YouTube:
+  <iframe class="video" src="https://www.youtube.com/embed/ID_VIDEO" title="Video kegiatan" allowfullscreen></iframe>
+  -->
+  <div class="video">Video: [TAUTAN YOUTUBE]</div>
+</div>
+<div class="lightbox" hidden><img src="" alt=""><button type="button" aria-label="Tutup">&times;</button></div>
+</main>
+
+<footer class="footer-simple">&copy; <span class="tahun">2026</span> KKG PAI Kecamatan Gayamsari, Kota Semarang</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
