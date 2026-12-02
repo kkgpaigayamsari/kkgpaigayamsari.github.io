@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
 </head>
-<body>
+<body class="memuat">
 <div class="topbar">
   <div><span id="tanggal"></span> <b>|</b> Kecamatan Gayamsari, Semarang</div>
-  <div class="script">&ldquo;Bersama Maju, Berbagi, Berprestasi&rdquo;</div>
+  <div class="script">&ldquo;<span data-teks="motto">Bersama Maju, Berbagi, Berprestasi</span>&rdquo;</div>
 </div>
 
 <header class="header home">
@@ -45,11 +46,11 @@
     <p class="script">Selamat Datang di Website</p>
     <h1>KKG PAI</h1>
     <h2>Kecamatan Gayamsari</h2>
-    <div class="slogan">Sinergi Guru PAI untuk Pendidikan Berkualitas Menuju Generasi Islami, Cerdas dan Berakhlak Mulia</div>
+    <div class="slogan" data-teks="slogan">Sinergi Guru PAI untuk Pendidikan Berkualitas Menuju Generasi Islami, Cerdas dan Berakhlak Mulia</div>
   </div>
   <figure>
     <img id="slide" src="img/hero.jpg" alt="Guru PAI Kecamatan Gayamsari">
-    <figcaption>Foto contoh dari referensi, ganti dengan foto asli</figcaption>
+    <figcaption data-teks="keteranganFoto">Foto contoh dari referensi, ganti dengan foto asli</figcaption>
   </figure>
   <button class="arrow next" type="button" aria-label="Foto berikutnya">&#8250;</button>
 </section>
@@ -69,7 +70,7 @@
 <section class="columns">
   <article class="panel">
     <div class="panel-head"><h2>Berita Terbaru</h2><a class="btn small" href="berita.html">Lihat Semua &raquo;</a></div>
-    <div class="panel-body">
+    <div class="panel-body" id="beranda-berita">
       <a class="news-item" href="berita.html"><img src="img/berita1.jpg" alt="Workshop Pembelajaran Mendalam"><div><h3>Workshop Pembelajaran Mendalam</h3><small>Contoh berita &middot; [Tanggal]</small></div></a>
       <a class="news-item" href="berita.html"><img src="img/berita2.jpg" alt="Penguatan Moderasi Beragama di Sekolah"><div><h3>Penguatan Moderasi Beragama di Sekolah</h3><small>Contoh berita &middot; [Tanggal]</small></div></a>
       <a class="news-item" href="berita.html"><img src="img/berita3.jpg" alt="Sinergi untuk Peningkatan Kompetensi Guru"><div><h3>Sinergi untuk Peningkatan Kompetensi Guru</h3><small>Contoh berita &middot; [Tanggal]</small></div></a>
@@ -78,14 +79,14 @@
   <article class="panel">
     <div class="panel-head"><h2>Tentang KKG PAI</h2></div>
     <div class="panel-body about">
-      <p>KKG PAI Kecamatan Gayamsari adalah wadah komunikasi, koordinasi, dan kolaborasi para guru Pendidikan Agama Islam tingkat SD se-Kecamatan Gayamsari, Kota Semarang.</p>
-      <p>Kami berkomitmen meningkatkan kompetensi guru, mengembangkan pembelajaran PAI yang inovatif, serta mendukung peserta didik yang beriman, berilmu, dan berakhlak mulia.</p>
+      <p data-teks="tentang1">KKG PAI Kecamatan Gayamsari adalah wadah komunikasi, koordinasi, dan kolaborasi para guru Pendidikan Agama Islam tingkat SD se-Kecamatan Gayamsari, Kota Semarang.</p>
+      <p data-teks="tentang2">Kami berkomitmen meningkatkan kompetensi guru, mengembangkan pembelajaran PAI yang inovatif, serta mendukung peserta didik yang beriman, berilmu, dan berakhlak mulia.</p>
       <a class="btn" href="profil.html">Selengkapnya &raquo;</a>
     </div>
   </article>
   <article class="panel">
     <div class="panel-head"><h2>Galeri Kegiatan</h2><a class="btn small" href="galeri.html">Lihat Semua &raquo;</a></div>
-    <div class="panel-body thumbs">
+    <div class="panel-body thumbs" id="beranda-galeri">
       <a href="galeri.html"><img src="img/galeri1.jpg" alt="Kegiatan 1"></a>
       <a href="galeri.html"><img src="img/galeri2.jpg" alt="Kegiatan 2"></a>
       <a href="galeri.html"><img src="img/galeri3.jpg" alt="Kegiatan 3"></a>
@@ -96,8 +97,8 @@
 </main>
 
 <section class="band">
-  <div><strong>[JUMLAH]</strong><span>Guru PAI se-Kecamatan</span></div>
-  <div><strong>[JUMLAH]</strong><span>SD Negeri</span></div>
+  <div><strong data-teks="jumlahGuru">[JUMLAH]</strong><span>Guru PAI se-Kecamatan</span></div>
+  <div><strong data-teks="jumlahSD">[JUMLAH]</strong><span>SD Negeri</span></div>
   <div><b>Bersama Membangun<br>Pendidikan Berkualitas</b></div>
   <p class="script">Mari bersinergi bersama KKG PAI<br>untuk pendidikan yang lebih baik</p>
   <a class="btn" href="kontak.html">Hubungi Kami &raquo;</a>
@@ -106,10 +107,10 @@
 <footer class="footer-home">
   <div class="cols">
     <div><b>KKG PAI Kecamatan Gayamsari<br>Kota Semarang</b></div>
-    <div>Telepon / WhatsApp<br>[NOMOR]</div>
-    <div>Email<br>[EMAIL]</div>
-    <div>Sekretariat<br>[ALAMAT]</div>
-    <div>Ikuti kami<br>YouTube &middot; Facebook &middot; WhatsApp</div>
+    <div>Telepon / WhatsApp<br><span data-teks="whatsapp">[NOMOR]</span></div>
+    <div>Email<br><span data-teks="email">[EMAIL]</span></div>
+    <div>Sekretariat<br><span data-teks="alamat">[ALAMAT]</span></div>
+    <div>Ikuti kami<br><span id="sosial">YouTube &middot; Facebook &middot; WhatsApp</span></div>
     <div><a href="pengurus.html">Pengurus</a><br><a href="agenda.html">Program dan Agenda</a></div>
   </div>
   <small>&copy; <span class="tahun">2026</span> KKG PAI Kecamatan Gayamsari</small>

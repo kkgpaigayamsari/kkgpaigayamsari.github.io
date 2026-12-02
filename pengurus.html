@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
 </head>
-<body>
+<body class="memuat">
 <header class="header">
   <a class="brand" href="index.html">KKG PAI Gayamsari</a>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
@@ -30,9 +31,9 @@
 <main>
 <section class="page-hero">
   <h1>Pengurus</h1>
-  <p>Periode [TAHUN]</p>
+  <p>Periode <span data-teks="periode">[TAHUN]</span></p>
 </section>
-<div class="container grid four">
+<div class="container grid four" id="pengurus">
   <article class="card person">
     <div class="photo">Foto</div>
     <h3>[NAMA]</h3><strong>Ketua</strong><span>[SEKOLAH]</span>

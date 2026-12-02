@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
 </head>
-<body>
+<body class="memuat">
 <header class="header">
   <a class="brand" href="index.html">KKG PAI Gayamsari</a>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
@@ -34,11 +35,10 @@
 <div class="container contact">
   <section class="card">
     <h2>Hubungi pengurus</h2>
-    <p>WhatsApp: [NOMOR]</p><p>Email: [EMAIL]</p><p>Sekretariat: [ALAMAT]</p>
+    <p>WhatsApp: <span data-teks="whatsapp">[NOMOR]</span></p><p>Email: <span data-teks="email">[EMAIL]</span></p><p>Sekretariat: <span data-teks="alamat">[ALAMAT]</span></p>
     <a class="btn" id="wa" href="#">Chat via WhatsApp</a>
   </section>
-  <!-- Ganti dengan peta: Google Maps > Bagikan > Sematkan peta > salin <iframe> -->
-  <div class="map">Peta lokasi sekretariat</div>
+  <div class="map" id="peta">Peta lokasi sekretariat</div>
 </div>
 </main>
 

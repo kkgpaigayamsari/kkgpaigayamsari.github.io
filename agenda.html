@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
 </head>
-<body>
+<body class="memuat">
 <header class="header">
   <a class="brand" href="index.html">KKG PAI Gayamsari</a>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
@@ -33,12 +34,14 @@
 </section>
 <div class="container">
   <h2 class="title">Program kerja</h2>
+  <div id="program">
   <div class="program">[PROGRAM KERJA 1]</div>
   <div class="program">[PROGRAM KERJA 2]</div>
+  </div>
   <h2 class="title gap">Agenda mendatang</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Tanggal</th><th>Waktu</th><th>Kegiatan</th><th>Tempat</th></tr></thead>
-    <tbody><tr><td>[TANGGAL]</td><td>[WAKTU]</td><td>[KEGIATAN]</td><td>[TEMPAT]</td></tr></tbody>
+    <tbody id="agenda"><tr><td>[TANGGAL]</td><td>[WAKTU]</td><td>[KEGIATAN]</td><td>[TEMPAT]</td></tr></tbody>
   </table></div>
 </div>
 </main>

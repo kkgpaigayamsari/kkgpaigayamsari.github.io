@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
 </head>
-<body>
+<body class="memuat">
 <header class="header">
   <a class="brand" href="index.html">KKG PAI Gayamsari</a>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
@@ -31,14 +32,11 @@
 <section class="page-hero">
   <h1>Galeri Foto dan Video</h1>
 </section>
-<div class="container grid three">
+<div class="container grid three" id="galeri">
   <button class="shot" type="button"><img src="img/galeri1.jpg" alt="Foto kegiatan 1"></button>
   <button class="shot" type="button"><img src="img/galeri2.jpg" alt="Foto kegiatan 2"></button>
   <button class="shot" type="button"><img src="img/galeri3.jpg" alt="Foto kegiatan 3"></button>
   <button class="shot" type="button"><img src="img/galeri4.jpg" alt="Foto kegiatan 4"></button>
-  <!-- Ganti blok di bawah dengan video YouTube:
-  <iframe class="video" src="https://www.youtube.com/embed/ID_VIDEO" title="Video kegiatan" allowfullscreen></iframe>
-  -->
   <div class="video">Video: [TAUTAN YOUTUBE]</div>
 </div>
 <div class="lightbox" hidden><img src="" alt=""><button type="button" aria-label="Tutup">&times;</button></div>
