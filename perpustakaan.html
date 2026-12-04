@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan Digital | KKG PAI Gayamsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>body.memuat main,body.memuat .band,body.memuat .footer-home{opacity:1!important}</style></noscript>
+</head>
+<body class="memuat">
+<header class="header">
+  <a class="brand" href="index.html">KKG PAI Gayamsari</a>
+  <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+  <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="pengurus.html">Pengurus</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="berita.html">Berita</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="materi.html">Materi</a>
+      <a href="perpustakaan.html" class="active" aria-current="page">Perpustakaan</a>
+      <a href="unduhan.html">Unduhan</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<main>
+<section class="page-hero">
+  <h1>Perpustakaan Digital</h1>
+  <p>Koleksi buku dan bacaan untuk guru dan siswa</p>
+</section>
+<div class="container">
+  <div class="pustaka-alat">
+    <input type="search" id="cari" placeholder="Cari judul atau penulis..." aria-label="Cari buku" autocomplete="off">
+    <div id="kategori" class="chips" role="group" aria-label="Kategori buku"></div>
+  </div>
+  <p id="jumlah" class="jumlah" aria-live="polite"></p>
+  <div class="grid buku" id="buku"><p>Memuat buku...</p></div>
+  <div class="center"><button class="btn" id="lebih" type="button" hidden>Tampilkan lebih banyak</button></div>
+</div>
+</main>
+
+<footer class="footer-simple">&copy; <span class="tahun">2026</span> KKG PAI Kecamatan Gayamsari, Kota Semarang</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

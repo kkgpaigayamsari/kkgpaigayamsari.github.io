@@ -81,7 +81,10 @@ async function bacaSheet(nama) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const teks = await r.text();
   if (/^\s*<(!doctype|html)/i.test(teks)) throw new Error('spreadsheet belum dibagikan ke publik');
-  return parseCSV(teks).slice(1).map(b => b.map(x => x.trim())).filter(b => b.some(x => x !== ''));
+  const semua = parseCSV(teks);
+  const hasil = semua.slice(1).map(b => b.map(x => x.trim())).filter(b => b.some(x => x !== ''));
+  hasil.header = (semua[0] || []).map(x => x.trim());
+  return hasil;
 }
 const cache = {};
 const sheet = nama => cache[nama] || (cache[nama] = bacaSheet(nama));
@@ -229,8 +232,68 @@ async function unduhan() {
     el('td', {}, tautanDrive(r[2])))) : [el('tr', {}, el('td', { colspan: '3', text: 'Belum ada dokumen.' }))]));
 }
 
+async function perpustakaan() {
+  const rak = $('#buku');
+  if (!rak) return;
+  let data;
+  try {
+    data = await sheet('Perpustakaan');
+    const h = (data.header || []).map(x => x.toLowerCase());
+    if (h[0] !== 'judul' || h[1] !== 'penulis') throw new Error('tab "Perpustakaan" tidak ada atau judul kolomnya salah');
+  } catch (err) {
+    rak.replaceChildren(el('p', { text: 'Daftar buku belum bisa dimuat.' }));
+    throw err;
+  }
+  const buku = data.map(r => ({ judul: r[0], penulis: r[1], kat: r[2], sampul: r[3], link: link(r[4]) })).filter(b => b.judul);
+  const KAT = [...new Set(buku.map(b => b.kat).filter(Boolean))];
+  const PER = 12;
+  let kat = '', q = '', tampil = PER;
+  const driveId = v => { const m = (v || '').match(/\/file\/d\/([-\w]{10,})/) || (v || '').match(/[?&]id=([-\w]{10,})/); return m ? m[1] : ''; };
+
+  const sampul = b => {
+    const kotak = el('div', { class: 'sampul' });
+    const kosong = () => el('div', { class: 'sampul-kosong', text: b.judul });
+    const id = driveId(b.link);
+    const src = b.sampul ? foto(b.sampul) : (id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w500' : '');
+    if (!src) { kotak.append(kosong()); return kotak; }
+    const img = el('img', { src, alt: 'Sampul ' + b.judul, loading: 'lazy' });
+    img.addEventListener('error', () => img.replaceWith(kosong()));
+    kotak.append(img);
+    return kotak;
+  };
+  const kartu = b => {
+    const id = driveId(b.link);
+    const aksi = el('div', { class: 'aksi' });
+    if (b.link) aksi.append(el('a', { class: 'btn small', href: b.link, target: '_blank', rel: 'noopener', text: 'Baca' }));
+    if (id) aksi.append(el('a', { class: 'btn small putih', href: 'https://drive.google.com/uc?export=download&id=' + id,
+      target: '_blank', rel: 'noopener', text: 'Unduh' }));
+    if (!b.link) aksi.append(el('span', { class: 'penulis', text: 'Tautan belum diisi' }));
+    return el('article', { class: 'buku-kartu' }, sampul(b),
+      el('div', { class: 'isi' }, el('h3', { text: b.judul }),
+        b.penulis ? el('p', { class: 'penulis', text: b.penulis }) : '',
+        b.kat ? el('span', { class: 'tag', text: b.kat }) : '', aksi));
+  };
+  const cocok = () => buku.filter(b => (!kat || b.kat === kat) && (!q || (b.judul + ' ' + b.penulis).toLowerCase().includes(q)));
+  const gambar = () => {
+    const hasil = cocok();
+    rak.replaceChildren(...(hasil.length ? hasil.slice(0, tampil).map(kartu)
+      : [el('p', { text: buku.length ? 'Buku tidak ditemukan.' : 'Belum ada buku.' })]));
+    $('#jumlah').textContent = hasil.length ? 'Menampilkan ' + Math.min(tampil, hasil.length) + ' dari ' + hasil.length + ' buku' : '';
+    $('#lebih').hidden = tampil >= hasil.length;
+  };
+  const chips = ['', ...KAT].map(k => {
+    const c = el('button', { class: 'chip', type: 'button', 'aria-pressed': k === '' ? 'true' : 'false', text: k || 'Semua' });
+    c.addEventListener('click', () => { kat = k; tampil = PER; chips.forEach(x => x.setAttribute('aria-pressed', String(x === c))); gambar(); });
+    return c;
+  });
+  if (KAT.length) $('#kategori').replaceChildren(...chips);
+  $('#cari').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); tampil = PER; gambar(); });
+  $('#lebih').addEventListener('click', () => { tampil += PER; gambar(); });
+  gambar();
+}
+
 // ===== Jalankan =====
-const tugas = { pengaturan, berita, galeri, profil, pengurus, agenda, materi, unduhan };
+const tugas = { pengaturan, berita, galeri, profil, pengurus, agenda, materi, unduhan, perpustakaan };
 const selesai = () => document.body.classList.remove('memuat');
 setTimeout(selesai, 4000); // jika spreadsheet lambat, tampilkan isi bawaan
 Promise.allSettled(Object.values(tugas).map(f => f())).then(hasil => {
